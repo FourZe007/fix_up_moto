@@ -27,7 +27,7 @@ Yang baru di versi 2.3.0:
 ### App Store (iPhone)
 
 <!-- appstore-start -->
-Yang baru di versi 2.3.0:
+Yang baru di versi 2.3.1:
 
 • Aplikasi FixUp Moto kini bernama My FixUp Call, dengan logo dan ikon baru di ponsel Anda. Akun, motor, booking, dan poin Anda tetap sama, tidak perlu daftar ulang.
 • Booking lebih ringkas: formulir langsung terbuka dan bengkel terdekat dipilih otomatis. Periksa dulu bengkelnya, lalu ganti jika perlu.

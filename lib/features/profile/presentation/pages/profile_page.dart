@@ -487,7 +487,7 @@ class _ProfileBody extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          Center(child: Text('Versi Aplikasi 2.3.0')),
+          Center(child: Text('Versi Aplikasi 2.3.1')),
 
           // const Divider(),
 
