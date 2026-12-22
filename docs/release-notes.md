@@ -8,12 +8,13 @@ Batas karakter: Google Play 500 per bahasa, App Store 4000.
 
 ---
 
-## 2.3.0 (build 22)
+## 2.3.0 (build 23)
 
 ### Google Play (Android)
 
 <!-- play-start -->
 Yang baru di versi 2.3.0:
+• Kini bernama My FixUp Call, dengan logo dan ikon baru. Akun tetap sama.
 • Bengkel terdekat dipilih otomatis saat booking, dan bisa diganti.
 • Daftar bengkel urut dari yang terdekat, dengan perkiraan jarak.
 • Izin lokasi tidak wajib.
@@ -21,7 +22,6 @@ Yang baru di versi 2.3.0:
 • Pengguna baru dipandu menambah motor dan booking pertama.
 • Tombol "?" membantu mengisi Tambah Motor dan Book Servis.
 • "Panduan Aplikasi" dan "Buku Panduan" ada di tab Saya.
-• Ikon aplikasi baru di ponsel Anda.
 <!-- play-end -->
 
 ### App Store (iPhone)
@@ -29,6 +29,7 @@ Yang baru di versi 2.3.0:
 <!-- appstore-start -->
 Yang baru di versi 2.3.0:
 
+• Aplikasi FixUp Moto kini bernama My FixUp Call, dengan logo dan ikon baru di ponsel Anda. Akun, motor, booking, dan poin Anda tetap sama, tidak perlu daftar ulang.
 • Booking lebih ringkas: formulir langsung terbuka dan bengkel terdekat dipilih otomatis. Periksa dulu bengkelnya, lalu ganti jika perlu.
 • Daftar bengkel kini diurutkan dari yang terdekat, lengkap dengan perkiraan jaraknya.
 • Izin lokasi tidak wajib. Tanpa lokasi, Anda tetap bisa memilih bengkel sendiri.
