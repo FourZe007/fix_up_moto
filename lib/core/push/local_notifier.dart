@@ -46,9 +46,9 @@ class FlutterLocalNotifier implements LocalNotifier {
   /// `PUSH_CHANNEL_ID` in MainActivity, so every notification the app shows,
   /// pushed or local, is one channel in the system settings.
   static const String channelId = 'fixup_moto_default';
-  static const String _channelName = 'Notifikasi FixUp Moto';
+  static const String _channelName = 'Notifikasi My FixUp Call';
   static const String _channelDescription =
-      'Info booking, servis, dan promo dari FixUp Moto';
+      'Info booking, servis, dan promo dari My FixUp Call';
 
   /// The status-bar silhouette (res/drawable-*/ic_stat_notification.png) — the
   /// full-colour launcher icon would show as a flat white square.

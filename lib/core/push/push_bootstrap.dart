@@ -152,7 +152,7 @@ class _PushBootstrapState extends State<PushBootstrap>
         title: const Text('Aktifkan notifikasi?'),
         content: const Text(
           'Dapatkan kabar terbaru soal booking, servis, dan promo dari '
-          'FixUp Moto langsung di ponsel Anda.',
+          'My FixUp Call langsung di ponsel Anda.',
         ),
         actions: [
           AdaptiveDialogAction(

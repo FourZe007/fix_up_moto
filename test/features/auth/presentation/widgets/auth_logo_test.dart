@@ -13,7 +13,7 @@ import 'package:fix_up_moto/features/auth/presentation/widgets/auth_logo.dart';
 class _BrokenBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) {
-    if (key == AssetConstants.logoRedText) {
+    if (key == AssetConstants.logo) {
       return Future<ByteData>.error(FlutterError('Unable to load asset: $key'));
     }
     return rootBundle.load(key);
@@ -61,22 +61,26 @@ Future<void> pumpLogo(
   );
 }
 
-/// The real PNG's pixel size and the rectangle its visible (non-transparent)
-/// pixels span, read from the bundled file itself.
-Future<({Size size, Rect ink, bool cornerIsTransparent})> measureLogo(
+/// The real PNG's pixel size, the rectangle its artwork (the white and yellow
+/// pixels, as opposed to the flat red field) spans, and whether its top-left
+/// corner is the opaque brand red — all read from the bundled file itself.
+Future<({Size size, Rect ink, bool cornerIsOpaqueRed})> measureLogo(
   WidgetTester tester,
 ) async {
-  final data = await rootBundle.load(AssetConstants.logoRedText);
+  final data = await rootBundle.load(AssetConstants.logo);
   return (await tester.runAsync(() async {
     final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
     final image = (await codec.getNextFrame()).image;
     final bytes = (await image.toByteData())!;
 
+    int channel(int x, int y, int c) =>
+        bytes.getUint8((y * image.width + x) * 4 + c);
+
     var left = image.width, top = image.height, right = 0, bottom = 0;
     for (var y = 0; y < image.height; y++) {
       for (var x = 0; x < image.width; x++) {
-        final alpha = bytes.getUint8((y * image.width + x) * 4 + 3);
-        if (alpha > 8) {
+        // Red is (245, 3, 2): white and yellow both have a high green.
+        if (channel(x, y, 1) > 80) {
           if (x < left) left = x;
           if (x >= right) right = x + 1;
           if (y < top) top = y;
@@ -92,7 +96,11 @@ Future<({Size size, Rect ink, bool cornerIsTransparent})> measureLogo(
         right.toDouble(),
         bottom.toDouble(),
       ),
-      cornerIsTransparent: bytes.getUint8(3) == 0,
+      cornerIsOpaqueRed:
+          channel(0, 0, 3) == 255 &&
+          (channel(0, 0, 0) - 245).abs() < 6 &&
+          channel(0, 0, 1) < 12 &&
+          channel(0, 0, 2) < 12,
     );
   }))!;
 }
@@ -101,7 +109,7 @@ void main() {
   final image = find.byKey(const Key('auth-logo-image'));
   final box = find.byKey(const Key('auth-logo-box'));
 
-  testWidgets('shows the transparent red-text logo from AssetConstants', (
+  testWidgets('shows the My FixUp Call logo from AssetConstants', (
     tester,
   ) async {
     await pumpLogo(tester);
@@ -111,18 +119,15 @@ void main() {
     var provider = tester.widget<Image>(image).image;
     if (provider is ResizeImage) provider = provider.imageProvider;
 
-    expect((provider as AssetImage).assetName, AssetConstants.logoRedText);
-    expect(
-      AssetConstants.logoRedText,
-      endsWith('fixupmoto_logo_colored_text.png'),
-    );
+    expect((provider as AssetImage).assetName, AssetConstants.logo);
+    expect(AssetConstants.logo, endsWith('my_fixup_call_logo.png'));
   });
 
   testWidgets('is labelled for screen readers', (tester) async {
     await pumpLogo(tester);
     await tester.pumpAndSettle();
 
-    expect(tester.widget<Image>(image).semanticLabel, 'FixUp Moto');
+    expect(tester.widget<Image>(image).semanticLabel, 'My FixUp Call');
   });
 
   testWidgets('decodes at the size it is drawn, not whatever the file is', (
@@ -132,43 +137,63 @@ void main() {
     await tester.pumpAndSettle();
 
     final provider = tester.widget<Image>(image).image as ResizeImage;
-    // The 500 px canvas is drawn 180 logical px wide: 180 * 3 (pixel ratio).
-    expect(provider.width, 540);
+    // The square is drawn 144 logical px wide: 144 * 3 (pixel ratio).
+    expect(provider.width, 432);
   });
 
   group('the file itself', () {
-    testWidgets('is a transparent 500x500 canvas, as the crop assumes', (
+    testWidgets('is an opaque 1082x1082 red square, as the crop assumes', (
       tester,
     ) async {
       final logo = await measureLogo(tester);
 
-      expect(logo.size, const Size(500, 500));
-      expect(logo.cornerIsTransparent, isTrue);
+      expect(logo.size, const Size(1082, 1082));
+      expect(logo.cornerIsOpaqueRed, isTrue);
+    });
+
+    testWidgets('has its artwork centred, with the same margin at the sides '
+        'as the crop leaves above and below', (tester) async {
+      final logo = await measureLogo(tester);
+
+      // Centred both ways, give or take a few pixels.
+      expect(logo.ink.center.dx, closeTo(logo.size.width / 2, 4));
+      expect(logo.ink.center.dy, closeTo(logo.size.height / 2, 4));
+
+      // The crop keeps the full width and heightFactor of the height.
+      final windowHeight = logo.size.height * AuthLogo.heightFactor;
+      final sideMargin = logo.ink.left;
+      final verticalMargin = (windowHeight - logo.ink.height) / 2;
+      expect(verticalMargin, closeTo(sideMargin, 4));
     });
   });
 
-  // The default is the size it was first used at; the others include the large
-  // one the welcome screen draws it at.
+  // The default is the size it was first used at; the others include sizes the
+  // welcome and login screens draw it at.
   for (final width in [144.0, 200.0, 260.0]) {
     group('drawn $width px wide', () {
-      testWidgets('is a 2:1 window, not the whole square', (tester) async {
+      testWidgets('is a window onto the square, not the whole of it', (
+        tester,
+      ) async {
         await pumpLogo(tester, width: width);
         await tester.pumpAndSettle();
 
-        expect(tester.getSize(box), Size(width, width / 2));
+        expect(
+          tester.getSize(box),
+          Size(width, width * AuthLogo.heightFactor),
+        );
       });
 
-      testWidgets('contains all of the lettering, without cutting it off', (
+      testWidgets('contains all of the artwork, without cutting it off', (
         tester,
       ) async {
         final logo = await measureLogo(tester);
         await pumpLogo(tester, width: width);
         await tester.pumpAndSettle();
 
-        // Where the lettering lands on screen: the canvas rect, scaled.
+        // Where the artwork lands on screen: the square's rect, scaled.
         final canvas = tester.getRect(image);
         final scale = canvas.width / logo.size.width;
-        final lettering = Rect.fromLTRB(
+        final artwork = Rect.fromLTRB(
           canvas.left + logo.ink.left * scale,
           canvas.top + logo.ink.top * scale,
           canvas.left + logo.ink.right * scale,
@@ -177,14 +202,14 @@ void main() {
         final window = tester.getRect(box);
 
         expect(
-          window.contains(lettering.topLeft) &&
-              window.contains(lettering.bottomRight),
+          window.contains(artwork.topLeft) &&
+              window.contains(artwork.bottomRight),
           isTrue,
-          reason: 'lettering $lettering must fit in the window $window',
+          reason: 'artwork $artwork must fit in the window $window',
         );
       });
 
-      testWidgets('does not leave much spare room around the lettering', (
+      testWidgets('leaves an even red margin round the artwork', (
         tester,
       ) async {
         final logo = await measureLogo(tester);
@@ -194,22 +219,19 @@ void main() {
         final canvas = tester.getRect(image);
         final scale = canvas.width / logo.size.width;
         final window = tester.getRect(box);
-        // A few source pixels of margin, at this scale: under 3% of the width.
-        final spare = width * 0.03;
-
-        expect(
+        final margins = [
           canvas.left + logo.ink.left * scale - window.left,
-          lessThan(spare),
-        );
-        expect(
           window.right - (canvas.left + logo.ink.right * scale),
-          lessThan(spare),
-        );
-        expect(canvas.top + logo.ink.top * scale - window.top, lessThan(spare));
-        expect(
+          canvas.top + logo.ink.top * scale - window.top,
           window.bottom - (canvas.top + logo.ink.bottom * scale),
-          lessThan(spare),
-        );
+        ];
+
+        // About 6.4% of the width on every side: enough that the rounded
+        // corners do not touch the lettering, not so much it looks lost.
+        for (final margin in margins) {
+          expect(margin, greaterThan(width * 0.05));
+          expect(margin, lessThan(width * 0.08));
+        }
       });
 
       testWidgets('is decoded no larger than it is drawn', (tester) async {
@@ -217,8 +239,21 @@ void main() {
         await tester.pumpAndSettle();
 
         final provider = tester.widget<Image>(image).image as ResizeImage;
-        // The canvas is drawn width / 0.8 wide, at a pixel ratio of 3.
-        expect(provider.width, (width / 0.8 * 3).round());
+        // The square is drawn as wide as the tile, at a pixel ratio of 3.
+        expect(provider.width, (width * 3).round());
+      });
+
+      testWidgets('has rounded corners', (tester) async {
+        await pumpLogo(tester, width: width);
+        await tester.pumpAndSettle();
+
+        final clip = tester.widget<ClipRRect>(
+          find.descendant(
+            of: find.byType(AuthLogo),
+            matching: find.byType(ClipRRect),
+          ),
+        );
+        expect(clip.borderRadius, BorderRadius.circular(width * 0.09));
       });
     });
   }
@@ -243,19 +278,6 @@ void main() {
         tester.getSize(find.byType(Scaffold)).width / 2,
       );
     });
-  });
-
-  testWidgets('has no box, fill or glow behind the lettering', (tester) async {
-    await pumpLogo(tester);
-    await tester.pumpAndSettle();
-
-    for (final type in [ClipRRect, DecoratedBox, ColoredBox, PhysicalModel]) {
-      expect(
-        find.descendant(of: find.byType(AuthLogo), matching: find.byType(type)),
-        findsNothing,
-        reason: '$type would draw something behind the transparent logo',
-      );
-    }
   });
 
   testWidgets('fades in once on first show', (tester) async {
@@ -296,9 +318,8 @@ void main() {
     expect(opacity, 1);
   });
 
-  testWidgets('falls back to red FIXUP MOTO text if the asset cannot load', (
-    tester,
-  ) async {
+  testWidgets('falls back to a red tile with white MY FIXUP CALL text if the '
+      'asset cannot load', (tester) async {
     await pumpLogo(tester, bundle: _BrokenBundle());
     // Let the failed load report back (it runs in real time, outside the
     // test's fake clock), then rebuild with the error.
@@ -307,9 +328,20 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final text = tester.widget<Text>(find.text('FIXUP MOTO'));
-    expect(text.style?.color, const Color(0xFFFE0000));
+    final text = tester.widget<Text>(find.text('MY FIXUP CALL'));
+    expect(text.style?.color, Colors.white);
+    // The tile behind the text is the logo's red (other ColoredBoxes in the
+    // page, such as the Scaffold's, are not the one under the logo).
+    expect(
+      find.descendant(
+        of: find.byType(AuthLogo),
+        matching: find.byWidgetPredicate(
+          (w) => w is ColoredBox && w.color == AuthLogo.red,
+        ),
+      ),
+      findsOneWidget,
+    );
     // The logo keeps its size, so the page layout does not jump.
-    expect(tester.getSize(box), const Size(144, 72));
+    expect(tester.getSize(box), Size(144, 144 * AuthLogo.heightFactor));
   });
 }

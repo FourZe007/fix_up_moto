@@ -1,7 +1,7 @@
 name: fix_up_moto
 description: "Motorcycle repair and service booking application."
 publish_to: 'none'
-version: 2.3.0+22
+version: 2.3.0+23
 
 environment:
   sdk: ^3.10.4
@@ -137,17 +137,14 @@ dev_dependencies:
   #   dart run flutter_launcher_icons
   flutter_launcher_icons: ^0.14.4
 
-# Launcher icons for Android (adaptive) and iOS only, each with its own artwork.
+# Launcher icons for Android (adaptive) and iOS only, both from one picture.
 # Web, Windows and macOS keep Flutter's default icons — this is a phone app.
 flutter_launcher_icons:
-  # iOS: the 1600x1600 FixUp Moto logo, white text on solid red.
-  image_path: "assets/images/fixupmoto_logo.jpg"
-  # Android: the "My Fixup Call" icon (1082x1082), the lower part of
-  # new_android_logo.jpeg only (headset and "My Fixup Call"; the FiXUP MOTO
-  # wordmark and tagline above are left out), centred, copied 1:1, with its
-  # slightly uneven red made one flat colour.
-  # It sits outside assets/images/ so it isn't bundled into the app.
-  image_path_android: "assets/launcher/android_icon.png"
+  # The "My Fixup Call" logo (1082x1082, opaque: headset and wordmark on one flat
+  # red, #F50302). It is also the logo the app draws on the login and welcome
+  # screens and in the member QR card (AssetConstants.logo), so there is one
+  # file to replace. iOS uses it as it is; it rounds the corners itself.
+  image_path: "assets/images/my_fixup_call_logo.png"
 
   android: "ic_launcher"
   min_sdk_android: 21
@@ -158,7 +155,7 @@ flutter_launcher_icons:
   # (safe zone 33dp). The canvas size is chosen for this inset, so change the
   # two together.
   adaptive_icon_background: "#F50302"
-  adaptive_icon_foreground: "assets/launcher/android_icon.png"
+  adaptive_icon_foreground: "assets/images/my_fixup_call_logo.png"
   adaptive_icon_foreground_inset: 20
 
   ios: true

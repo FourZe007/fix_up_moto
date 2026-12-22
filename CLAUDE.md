@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **fix_up_moto** is a Flutter motorcycle repair and service booking app. It targets the REST API at `https://api.fixupmoto.com/v1` (defined in `lib/core/constants/api_constants.dart`).
 
+**Name and logo (changed 2026-12-22):** the app is called **My FixUp Call** (`AppConstants.appName`, Android `android:label`, iOS `CFBundleDisplayName`). Everything technical keeps its old name on purpose, because changing it would break updates, sign-in or the backend: the Dart package `fix_up_moto`, Android `applicationId` `com.stsj.fixupmotoapps`, the iOS bundle id, the notification channel id `fixup_moto_default`, the `fix-up-moto` Firebase project and the API/feed hosts. **FixUp Moto** is still the name of the workshops and the company: branch names arrive from the server as "FIXUP MOTO - KUTISARI" (the app strips that prefix), and the Instagram/TikTok pages, the feed, Fima's workshop-location chip, the WhatsApp greeting to customer service and the privacy-policy text all keep it. There is **one logo file**, `assets/images/my_fixup_call_logo.png` (`AssetConstants.logo`, 1082x1082, opaque, flat red #F50302): the launcher icons are generated from it (`dart run flutter_launcher_icons`, config in `pubspec.yaml`, Android and iOS alike), `AuthLogo` draws it as a rounded tile on the welcome and login screens, and the member QR card shows it. The Android status-bar notification icon (`res/drawable-*/ic_stat_notification.png`) is that logo's headset as a white silhouette.
+
 ## Commands
 
 ```bash

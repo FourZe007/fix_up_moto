@@ -384,7 +384,7 @@ void main() {
 
       expect(logo, findsNothing);
       expect(find.byKey(const Key('auth-logo-image')), findsNothing);
-      expect(find.text('Join FixUp Moto'), findsOneWidget);
+      expect(find.text('Join My FixUp Call'), findsOneWidget);
     });
 
     testWidgets('keeps the form on screen', (tester) async {

@@ -799,7 +799,7 @@ void main() {
       await pumpWidgetInPage(tester, ChatEmptyState(onSuggestion: (_) {}));
 
       expect(find.text('Halo, saya Fima'), findsOneWidget);
-      expect(find.textContaining('Asisten virtual FixUp Moto'), findsOneWidget);
+      expect(find.textContaining('Asisten virtual My FixUp Call'), findsOneWidget);
       expect(find.textContaining('dijawab terpisah'), findsOneWidget);
     });
 

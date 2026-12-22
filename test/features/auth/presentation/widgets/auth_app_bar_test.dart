@@ -191,7 +191,7 @@ void main() {
 
         final headline = p == pages['LoginPage']
             ? find.text('Welcome back')
-            : find.text('Join FixUp Moto');
+            : find.text('Join My FixUp Call');
         expect(
           tester.getTopLeft(headline).dy,
           greaterThanOrEqualTo(tester.getBottomLeft(appBar).dy),

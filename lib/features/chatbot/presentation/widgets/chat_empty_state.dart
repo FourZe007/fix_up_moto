@@ -40,7 +40,7 @@ class ChatEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Asisten virtual FixUp Moto. Tanyakan seputar jam operasional '
+              'Asisten virtual My FixUp Call. Tanyakan seputar jam operasional '
               'dan lokasi bengkel.',
               textAlign: TextAlign.center,
               style: textTheme.bodyMedium,

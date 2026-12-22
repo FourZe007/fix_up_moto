@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>FixUp Moto</string>
+	<string>My FixUp Call</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -44,9 +44,9 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>FixUp Moto memakai lokasi Anda hanya untuk mencari bengkel terdekat. Lokasi tidak disimpan.</string>
+	<string>My FixUp Call memakai lokasi Anda hanya untuk mencari bengkel terdekat. Lokasi tidak disimpan.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>FixUp Moto needs access to your photo library to attach a photo of your bike.</string>
+	<string>My FixUp Call needs access to your photo library to attach a photo of your bike.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

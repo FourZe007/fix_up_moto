@@ -5,8 +5,15 @@
 class AppConstants {
   AppConstants._(); // private constructor prevents instantiation
 
-  /// Display name shown in the app bar and OS task switcher.
-  static const String appName = 'FixUp Moto';
+  /// Display name shown in the app bar and OS task switcher. The phone's home
+  /// screen label is set natively (Android `android:label`, iOS
+  /// `CFBundleDisplayName`) and must be changed alongside this.
+  ///
+  /// This is the name of the *app*. FixUp Moto stays the name of the workshops
+  /// and the company behind them: branch names come from the server as
+  /// "FIXUP MOTO - KUTISARI" and the like, and the social pages and the feed are
+  /// FixUp Moto's.
+  static const String appName = 'My FixUp Call';
 
   /// Maximum number of items returned per paginated API list request.
   /// Used by datasources when building query parameters.

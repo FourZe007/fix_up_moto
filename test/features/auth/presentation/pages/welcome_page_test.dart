@@ -81,7 +81,7 @@ void main() {
 
       expect(find.byType(AuthLogo), findsOneWidget);
       // Larger than the 144 it was first shown at, and in the middle.
-      expect(tester.getSize(logoBox), const Size(220, 110));
+      expect(tester.getSize(logoBox), Size(220, 220 * AuthLogo.heightFactor));
       expect(tester.getCenter(logoBox).dx, 180);
     });
 

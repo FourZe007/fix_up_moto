@@ -310,8 +310,8 @@ void main() {
       verify(
         () => remote.sendEmail(
           emailAddress: 'sari@gmail.com',
-          subject: '[FixUp Moto] Kode Verifikasi Registrasi Akun',
-          body: '<p>OTP PENDAFTARAN APPLIKASI FIXUP MOTO</p>482915',
+          subject: '[My FixUp Call] Kode Verifikasi Registrasi Akun',
+          body: '<p>OTP PENDAFTARAN APPLIKASI MY FIXUP CALL</p>482915',
         ),
       ).called(1);
       verifyBackupNeverUsed();

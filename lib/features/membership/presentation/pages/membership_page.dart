@@ -244,7 +244,7 @@ class _MemberQrDialogState extends State<_MemberQrDialog> {
               ),
             ),
             // The logo lives here now (it used to be the card's badge). The
-            // JPEG carries its own red square, so it is just clipped rounded.
+            // image carries its own red square, so it is just clipped rounded.
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Image.asset(
@@ -253,11 +253,11 @@ class _MemberQrDialogState extends State<_MemberQrDialog> {
                 width: _logoSize,
                 height: _logoSize,
                 fit: BoxFit.cover,
-                // 1600x1600 (~10 MB decoded) — decode it at the size it is
+                // 1082x1082 (~4.7 MB decoded) — decode it at the size it is
                 // shown instead.
                 cacheWidth: (_logoSize * MediaQuery.devicePixelRatioOf(context))
                     .round(),
-                semanticLabel: 'FixUp Moto',
+                semanticLabel: 'My FixUp Call',
                 errorBuilder: (_, _, _) => Container(
                   width: _logoSize,
                   height: _logoSize,

@@ -29,10 +29,10 @@ class MainActivity : FlutterActivity() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
             PUSH_CHANNEL_ID,
-            "Notifikasi FixUp Moto",
+            "Notifikasi My FixUp Call",
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = "Info booking, servis, dan promo dari FixUp Moto"
+            description = "Info booking, servis, dan promo dari My FixUp Call"
         }
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }

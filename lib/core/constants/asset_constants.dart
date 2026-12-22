@@ -8,22 +8,20 @@ class AssetConstants {
 
   // ── Images ────────────────────────────────────────────────────────────────
 
-  /// The FixUp Moto logo: a 1600x1600 opaque JPEG (white wordmark on a solid
-  /// red square — no transparency). Shown in the Membership card's badge.
+  /// The My FixUp Call logo: a 1082x1082 opaque PNG (a white headset with a
+  /// handset in it, and the wordmark "My Fixup Call" in white and yellow, on one
+  /// flat red, #F50302 — no transparency). The artwork spans x 69..1013 and
+  /// y 249..835, so there is a lot of plain red above and below it.
+  ///
+  /// The one logo of the app: the launcher icons are made from this same file
+  /// (see `flutter_launcher_icons` in pubspec.yaml), the welcome and login
+  /// screens draw it as a rounded tile (`AuthLogo`), and the member QR card
+  /// shows it. Because it carries its own red square it cannot sit straight on
+  /// the page the way a transparent logo could; clip it to a shape instead.
   ///
   /// Large for what it is used for, so display it with `cacheWidth` set to the
-  /// size it is drawn at, or it is decoded at full size (~10 MB).
-  static const String logo = 'assets/images/fixupmoto_logo.jpg';
-
-  /// The FixUp Moto logo with no background: a 500x500 transparent PNG whose
-  /// lettering is red (#FE0000), centred on the canvas and about 391x189 px.
-  /// For drawing straight onto a page, where [logo]'s red square would show as
-  /// a block. Shown on the login and register screens.
-  ///
-  /// The lettering fills under half the canvas, so crop to it rather than
-  /// showing the whole square, and set `cacheWidth` to the size it is drawn at.
-  static const String logoRedText =
-      'assets/images/fixupmoto_logo_colored_text.png';
+  /// size it is drawn at, or it is decoded at full size (~4.7 MB).
+  static const String logo = 'assets/images/my_fixup_call_logo.png';
 
   /// Placeholder image displayed while a network image is loading.
   static const String imagePlaceholder = 'assets/images/placeholder.png';

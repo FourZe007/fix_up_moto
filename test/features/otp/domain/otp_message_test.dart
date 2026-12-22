@@ -12,14 +12,14 @@ void main() {
     test('has the agreed subject', () {
       expect(
         OtpMessage.emailSubject(OtpPurpose.register),
-        '[FixUp Moto] Kode Verifikasi Registrasi Akun',
+        '[My FixUp Call] Kode Verifikasi Registrasi Akun',
       );
     });
 
     test('has the agreed body: a heading line, then the code', () {
       expect(
         OtpMessage.emailBody(OtpPurpose.register, code),
-        '<p>OTP PENDAFTARAN APPLIKASI FIXUP MOTO</p>482915',
+        '<p>OTP PENDAFTARAN APPLIKASI MY FIXUP CALL</p>482915',
       );
     });
   });
@@ -28,30 +28,30 @@ void main() {
     test('each have their own email subject, in the same shape', () {
       expect(
         OtpMessage.emailSubject(OtpPurpose.changePassword),
-        '[FixUp Moto] Kode Verifikasi Ganti Password',
+        '[My FixUp Call] Kode Verifikasi Ganti Password',
       );
       expect(
         OtpMessage.emailSubject(OtpPurpose.editProfile),
-        '[FixUp Moto] Kode Verifikasi Ubah Profil',
+        '[My FixUp Call] Kode Verifikasi Ubah Profil',
       );
       expect(
         OtpMessage.emailSubject(OtpPurpose.resetPassword),
-        '[FixUp Moto] Kode Verifikasi Reset Password',
+        '[My FixUp Call] Kode Verifikasi Reset Password',
       );
     });
 
     test('each have their own email heading, in the same shape', () {
       expect(
         OtpMessage.emailBody(OtpPurpose.changePassword, code),
-        '<p>OTP GANTI PASSWORD APPLIKASI FIXUP MOTO</p>482915',
+        '<p>OTP GANTI PASSWORD APPLIKASI MY FIXUP CALL</p>482915',
       );
       expect(
         OtpMessage.emailBody(OtpPurpose.editProfile, code),
-        '<p>OTP UBAH PROFIL APPLIKASI FIXUP MOTO</p>482915',
+        '<p>OTP UBAH PROFIL APPLIKASI MY FIXUP CALL</p>482915',
       );
       expect(
         OtpMessage.emailBody(OtpPurpose.resetPassword, code),
-        '<p>OTP RESET PASSWORD APPLIKASI FIXUP MOTO</p>482915',
+        '<p>OTP RESET PASSWORD APPLIKASI MY FIXUP CALL</p>482915',
       );
     });
 
@@ -69,7 +69,7 @@ void main() {
         'asks not to share it', () {
       final text = OtpMessage.whatsApp(OtpPurpose.register, code);
 
-      expect(text, contains('[FixUp Moto]'));
+      expect(text, contains('[My FixUp Call]'));
       expect(text, contains('pendaftaran akun'));
       expect(text, contains(code));
       expect(text, contains('Berlaku 5 menit'));

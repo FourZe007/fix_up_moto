@@ -8,18 +8,18 @@ abstract final class OtpMessage {
   /// The WhatsApp text: what the code is for, the code, how long it lasts, and
   /// not to share it.
   static String whatsApp(OtpPurpose purpose, String code) =>
-      '[FixUp Moto] Kode verifikasi untuk ${_whatFor(purpose)}: $code\n'
+      '[My FixUp Call] Kode verifikasi untuk ${_whatFor(purpose)}: $code\n'
       'Berlaku ${OtpPolicy.lifetimeSeconds ~/ 60} menit. '
       'Jangan bagikan kode ini kepada siapa pun.';
 
-  /// The email subject, e.g. `[FixUp Moto] Kode Verifikasi Registrasi Akun`.
+  /// The email subject, e.g. `[My FixUp Call] Kode Verifikasi Registrasi Akun`.
   static String emailSubject(OtpPurpose purpose) =>
-      '[FixUp Moto] Kode Verifikasi ${_subjectFor(purpose)}';
+      '[My FixUp Call] Kode Verifikasi ${_subjectFor(purpose)}';
 
   /// The email body, in HTML: a heading line naming what the code is for, then
-  /// the code, e.g. `<p>OTP PENDAFTARAN APPLIKASI FIXUP MOTO</p>123456`.
+  /// the code, e.g. `<p>OTP PENDAFTARAN APPLIKASI MY FIXUP CALL</p>123456`.
   static String emailBody(OtpPurpose purpose, String code) =>
-      '<p>OTP ${_headingFor(purpose)} APPLIKASI FIXUP MOTO</p>$code';
+      '<p>OTP ${_headingFor(purpose)} APPLIKASI MY FIXUP CALL</p>$code';
 
   static String _whatFor(OtpPurpose purpose) => switch (purpose) {
     OtpPurpose.register => 'pendaftaran akun',

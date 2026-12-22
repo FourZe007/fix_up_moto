@@ -144,7 +144,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
                             // ── Header ───────────────────────────────────
                             Text(
-                              'Join FixUp Moto',
+                              'Join My FixUp Call',
                               style: Theme.of(context).textTheme.headlineLarge,
                             ),
                             const SizedBox(height: 8),

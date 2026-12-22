@@ -1492,11 +1492,11 @@ void main() {
         return (provider as AssetImage).assetName;
       }
 
-      testWidgets('is the FixUp Moto logo from AssetConstants', (tester) async {
+      testWidgets('is the My FixUp Call logo from AssetConstants', (tester) async {
         await openPopup(tester);
 
         expect(assetShown(tester), AssetConstants.logo);
-        expect(AssetConstants.logo, endsWith('fixupmoto_logo.jpg'));
+        expect(AssetConstants.logo, endsWith('my_fixup_call_logo.png'));
       });
 
       testWidgets('is a real image that is bundled with the app, not the '
@@ -1506,11 +1506,11 @@ void main() {
         );
 
         // A missing registration would throw above; a stand-in file would be
-        // tiny. The real logo is ~71 KB.
+        // tiny. The real logo is ~190 KB.
         expect(data!.lengthInBytes, greaterThan(10000));
       });
 
-      testWidgets('is decoded at the size it is shown, not at 1600 x 1600', (
+      testWidgets('is decoded at the size it is shown, not at 1082 x 1082', (
         tester,
       ) async {
         await openPopup(tester);
@@ -1531,7 +1531,7 @@ void main() {
       testWidgets('is labelled for screen readers', (tester) async {
         await openPopup(tester);
 
-        expect(tester.widget<Image>(logo).semanticLabel, 'FixUp Moto');
+        expect(tester.widget<Image>(logo).semanticLabel, 'My FixUp Call');
       });
 
       testWidgets('falls back to the member icon if the asset cannot load', (
